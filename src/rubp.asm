@@ -51,18 +51,39 @@
 .player_id      EQUW 0
 .game_id        EQUW 0
 
-.send_join
-    LDA #MSG_JOIN
+.send_hello
+    LDA #MSG_HELLO
     JSR build_header
+    ; Clear payload first
     LDX #16
     LDA #0
-.sj_clear
+.sh_clear
     STA tx_buffer,X
     INX
     CPX #64
-    BNE sj_clear
+    BNE sh_clear
+    ; Copy player name to payload bytes 0-15
+    LDX #0
+.sh_name
+    LDA player_name,X
+    BEQ sh_name_done
+    STA tx_buffer+16,X
+    INX
+    CPX #16
+    BNE sh_name
+.sh_name_done
+    ; Platform ID at payload bytes 16-17 (big-endian)
+    ; Electron = 0x00A6
+    LDA #PLATFORM_ID_HI
+    STA tx_buffer+32       ; payload+16
+    LDA #PLATFORM_ID_LO
+    STA tx_buffer+33       ; payload+17
     JSR net_send
     RTS
+
+.player_name    EQUS "ELECTRON"
+                EQUB 0
+                SKIP 7             ; Pad to 16 bytes
 
 .send_ready
     LDA #MSG_READY

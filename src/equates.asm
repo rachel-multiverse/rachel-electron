@@ -64,8 +64,12 @@ PAYLOAD_START   = 16
 PAYLOAD_SIZE    = 48
 
 ; Message types
-MSG_JOIN        = $01
+MSG_HELLO       = $01
 MSG_LEAVE       = $02
+
+; Platform ID (Electron = 0x00A6)
+PLATFORM_ID_HI  = $00
+PLATFORM_ID_LO  = $A6
 MSG_READY       = $03
 MSG_GAME_START  = $10
 MSG_GAME_STATE  = $11

@@ -24,8 +24,8 @@ GUARD $7C00
     ; Initialize RUBP
     JSR rubp_init
 
-    ; Send join request
-    JSR send_join
+    ; Send HELLO with player name and platform ID
+    JSR send_hello
 
     ; Wait for game to start
     JSR wait_for_game
