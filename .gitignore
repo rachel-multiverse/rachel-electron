@@ -1,0 +1,5 @@
+build/
+*.ssd
+*.dsd
+*.inf
+.DS_Store
