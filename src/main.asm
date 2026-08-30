@@ -133,20 +133,14 @@ GUARD $7C00
     RTS
 
 .input_ip_address
-    JSR display_clear
-    LDA #LO(msg_enter_ip)
-    LDY #HI(msg_enter_ip)
-    JSR print_string
-    JSR input_line
-    RTS
+    JMP get_server_address
 
 .do_connect
     JSR display_clear
     LDA #LO(msg_connecting)
     LDY #HI(msg_connecting)
     JSR print_string
-    JSR net_connect
-    RTS
+    JMP connect_server
 
 .wait_for_game
     JSR display_clear

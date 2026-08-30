@@ -37,11 +37,17 @@ KEY_DELETE  = 127
 KEY_D       = 'D'
 KEY_d       = 'd'
 
-; Plus 1 Serial
-PLUS1_STATUS = $FC71    ; Plus 1 serial status
-PLUS1_DATA   = $FC70    ; Plus 1 serial data
-SERIAL_RDRF  = %00000001 ; Receive ready
-SERIAL_TDRE  = %00000010 ; Transmit ready
+; Roland Leurs Electron WiFi cartridge: ESP8266 on port B of a 16C2552.
+WIFI_UART_RHR = $FC30
+WIFI_UART_THR = $FC30
+WIFI_UART_DLL = $FC30
+WIFI_UART_DLM = $FC31
+WIFI_UART_FCR = $FC32
+WIFI_UART_LCR = $FC33
+WIFI_UART_MCR = $FC34
+WIFI_UART_LSR = $FC35
+SERIAL_RDRF   = %00000001
+SERIAL_TDRE   = %00100000
 
 ; RUBP Protocol Constants
 MAGIC_0     = 'R'

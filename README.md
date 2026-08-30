@@ -5,7 +5,8 @@ A render-only client for the Rachel card game, written in 6502 assembly for the 
 ## Requirements
 
 - Acorn Electron (or emulator like ElectrEm)
-- Plus 1 expansion with serial/network adapter
+- Standard Plus 1 (or Minus One) and the real Electron WiFi cartridge by
+  Roland Leurs (ESP8266 + 16C2552 UART)
 - Rachel iOS host application
 
 ## Building
@@ -20,7 +21,7 @@ Requires BeebAsm cross-assembler.
 
 - Mode 6: 40x25 text display
 - Subset of BBC Micro MOS API
-- TCP/IP networking via Plus 1 serial
+- TCP/IP networking via the Electron WiFi cartridge at 115200 baud
 - RUBP binary protocol (64-byte messages)
 
 ## Architecture
@@ -45,12 +46,16 @@ Memory map:
 
 ## Network Protocol
 
-Uses RUBP (Rachel Unified Binary Protocol):
+Uses RUBP (Rachel Unified Binary Protocol) over TCP:
 - 64-byte fixed-size messages
 - 16-byte header + 48-byte payload
 - Big-endian byte order
 
 Full specification: [rachel-multiverse/protocol](https://github.com/rachel-multiverse/protocol) — also rendered at <https://rachel.stevehill.xyz/protocol>.
+
+The driver talks directly to UART B at `&FC30-&FC37` and uses ESP-AT
+`CIPSTART`/`CIPSEND` commands. It has not yet been verified on a physical
+cartridge; emulator/build checks cannot substitute for that test.
 
 ## License
 
