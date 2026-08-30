@@ -54,7 +54,7 @@
     RTS
 
 .cs_title   EQUS "CONNECT TO RACHEL", 0
-.cs_prompt  EQUS "SERVER IP (PORT 8765): ", 0
+.cs_prompt  EQUS "SERVER IP (PORT 6502): ", 0
 
 .get_server_address
     JSR show_connect_screen

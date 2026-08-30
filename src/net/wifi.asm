@@ -76,7 +76,7 @@
     EQUS "TCP"
     EQUB 34, ',', 34, 0
 .at_port
-    EQUS ",8765"
+    EQUS ",6502"
     EQUB 13, 0
 
 .net_close
